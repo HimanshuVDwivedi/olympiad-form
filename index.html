@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vedantu Olympiad School — Performance Submission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf6ee;
+  --bg-card: #ffffff;
+  --ink: #15131a;
+  --ink-soft: #5a5560;
+  --line: #ebe4d2;
+  --line-strong: #d8cdb5;
+  --accent: #e0352a;
+  --accent-soft: #fce8e6;
+  --accent-dark: #b22a21;
+  --shadow: 0 1px 2px rgba(20,15,20,0.04), 0 8px 32px rgba(20,15,20,0.06);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(224,53,42,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(224,53,42,0.05) 0%, transparent 40%);
+}
+
+.shell { max-width: 760px; margin: 0 auto; }
+
+/* Brand */
+.brand-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-mark {
+  width: 38px; height: 38px;
+  background: var(--accent);
+  border-radius: 9px;
+  display: grid; place-items: center;
+  color: white;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 14px rgba(224,53,42,0.25);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; }
+.brand-sub { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+
+/* Hero */
+.hero { margin-bottom: 36px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.hero p {
+  color: var(--ink-soft);
+  font-size: 16px;
+  max-width: 56ch;
+}
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 38px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 600px) { .card { padding: 22px; } }
+
+/* Section */
+.section { margin-bottom: 32px; }
+.section:last-child { margin-bottom: 0; }
+.section-head {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.section-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 18px;
+}
+.section-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Field */
+.field { margin-bottom: 18px; }
+.field:last-child { margin-bottom: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 540px) { .row { grid-template-columns: 1fr; } }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.req { color: var(--accent); margin-left: 2px; }
+.opt {
+  margin-left: 6px;
+  font-size: 10px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input::placeholder { color: #b3aca0; }
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1L6 6L11 1' stroke='%2315131a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Subject row */
+.subject-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 4px 0;
+}
+@media (max-width: 540px) {
+  .subject-row { grid-template-columns: 1fr; gap: 6px; }
+}
+.subject-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.score-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.score-pair input { padding: 10px 10px; text-align: center; font-variant-numeric: tabular-nums; }
+.score-pair .slash {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--ink-soft);
+  font-style: italic;
+  user-select: none;
+}
+
+/* File upload */
+.file-zone {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  display: block;
+}
+.file-zone:hover { border-color: var(--accent); background: white; }
+.file-zone.has-file { border-color: var(--accent); background: var(--accent-soft); border-style: solid; }
+.file-zone input[type="file"] { display: none; }
+.file-zone-icon { font-size: 22px; margin-bottom: 8px; opacity: 0.6; }
+.file-zone-label { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.file-zone-hint { font-size: 12px; color: var(--ink-soft); }
+
+/* Submit */
+.submit-bar {
+  display: flex; align-items: center; gap: 14px;
+  padding-top: 28px;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.05s, background 0.15s, opacity 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--ink); color: white; }
+.btn-primary:hover { background: var(--accent); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.submit-note { font-size: 12px; color: var(--ink-soft); margin-left: auto; max-width: 30ch; text-align: right; }
+@media (max-width: 540px) {
+  .submit-note { text-align: left; margin-left: 0; }
+}
+
+/* Success */
+.success-screen { text-align: center; padding: 60px 20px; }
+.success-icon {
+  width: 76px; height: 76px;
+  margin: 0 auto 24px;
+  background: var(--accent-soft);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--accent);
+  font-size: 38px;
+  font-weight: 600;
+}
+.success-screen h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.success-screen h2 em { font-style: italic; color: var(--accent); }
+.success-screen p {
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  max-width: 44ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Loading */
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Error */
+.error-banner {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 22px;
+  border: 1px solid #f5cac6;
+  font-weight: 500;
+}
+
+/* Footer */
+.foot {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.foot strong { color: var(--ink); font-weight: 600; }
+
+/* Conditional blocks */
+.subjects-block { display: none; }
+.subjects-block.active { display: block; animation: slide 0.35s ease; }
+@keyframes slide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+input.invalid, select.invalid { border-color: var(--accent); background: #fff4f3; }
+
+.helper-text { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="brand-bar">
+    <div class="brand-mark">V</div>
+    <div class="brand-text">
+      <span class="brand-name">Vedantu Olympiad School</span>
+      <span class="brand-sub">Performance Module</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Last-year results — collection</span>
+    <h1>Tell us where you <em>stand</em>, so we can shape what comes next.</h1>
+    <p>Share your final-exam performance from last academic year. Your scores help our faculty plan the right depth and pace for upcoming Olympiad sessions.</p>
+  </section>
+
+  <main class="card" id="card">
+    <form id="form" novalidate>
+      <!-- 01 Personal info -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-num">01.</span>
+          <span class="section-title">Student details</span>
+        </div>
+
+        <div class="field">
+          <label for="email">Vedantu registered email ID<span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="student@example.com" required />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="mobile">Vedantu registered mobile<span class="req">*</span></label>
+            <input type="tel" id="mobile" name="mobile" placeholder="10-digit number" pattern="[0-9]{10}" maxlength="10" required />
+          </div>
+          <div class="field">
+            <label for="altMobile">Alternate mobile<span class="req">*</span></label>
+            <input type="tel" id="altMobile" name="altMobile" placeholder="10-digit number" pattern="[0-9]{10}" maxlength="10" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="grade">Grade<span class="req">*</span></label>
+            <select id="grade" name="grade" required>
+              <option value="">Select grade</option>
+              <option value="3">Grade 3</option>
+              <option value="4">Grade 4</option>
+              <option value="5">Grade 5</option>
+              <option value="6">Grade 6</option>
+              <option value="7">Grade 7</option>
+              <option value="8">Grade 8</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="board">Board<span class="req">*</span></label>
+            <select id="board" name="board" required>
+              <option value="">Select board</option>
+              <option>CBSE</option>
+              <option>ICSE</option>
+              <option>State Board</option>
+              <option>IB</option>
+              <option>IGCSE</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Subjects: junior (3-8) -->
+      <div class="section subjects-block" id="juniorBlock">
+        <div class="section-head">
+          <span class="section-num">02.</span>
+          <span class="section-title">Last year's final exam scores</span>
+          <span class="section-hint">Score / Out of</span>
+        </div>
+        <p class="helper-text">Enter the marks you scored and the total marks for each subject in last year's final exam.</p>
+        <div id="juniorSubjects"></div>
+      </div>
+
+      <!-- 02 Subjects: senior (9-12) -->
+      <div class="section subjects-block" id="seniorBlock">
+        <div class="section-head">
+          <span class="section-num">02.</span>
+          <span class="section-title">Last year's final exam scores</span>
+          <span class="section-hint">Score / Out of</span>
+        </div>
+        <p class="helper-text">Enter the marks you scored and the total marks for each subject in last year's final exam.</p>
+        <div id="seniorSubjects"></div>
+      </div>
+
+      <!-- 03 Image upload -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-num">03.</span>
+          <span class="section-title">Report card<span class="opt">optional</span></span>
+        </div>
+        <p class="helper-text">For verification purposes — upload an image of your report card. JPG / PNG, up to 5&nbsp;MB.</p>
+        <label class="file-zone" id="fileZone">
+          <input type="file" id="reportCard" name="reportCard" accept="image/*" />
+          <div class="file-zone-icon">⬆</div>
+          <div class="file-zone-label" id="fileLabel">Click to upload report card</div>
+          <div class="file-zone-hint" id="fileHint">JPG, PNG · max 5 MB</div>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-bar">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Submit results</button>
+        <p class="submit-note">By submitting you agree to share scores with Vedantu's academic team.</p>
+      </div>
+    </form>
+
+    <!-- Success screen -->
+    <div class="success-screen" id="successScreen" style="display:none;">
+      <div class="success-icon">✓</div>
+      <h2>Results <em>submitted</em></h2>
+      <p>Thank you. Your scores are with our academic team — they'll use this to tune your upcoming Olympiad sessions.</p>
+      <button class="btn btn-primary" id="againBtn">Fill another response</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    A <strong>Vedantu Olympiad School</strong> initiative · Crafted to help students grow.
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// CONFIGURATION
+// After deploying the Apps Script (see SETUP.md), paste the
+// Web App URL here. It looks like:
+//   https://script.google.com/macros/s/AKfy.../exec
+// ============================================================
+const WEB_APP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+// ============================================================
+
+const juniorSubjects = [
+  { key: 'math',    label: 'Mathematics',    required: true  },
+  { key: 'science', label: 'Science',        required: true  },
+  { key: 'english', label: 'English',        required: false },
+  { key: 'social',  label: 'Social Studies', required: false },
+];
+
+const seniorSubjects = [
+  { key: 'math',      label: 'Mathematics', required: true  },
+  { key: 'physics',   label: 'Physics',     required: true  },
+  { key: 'chemistry', label: 'Chemistry',   required: true  },
+  { key: 'biology',   label: 'Biology',     required: true  },
+  { key: 'english',   label: 'English',     required: false },
+  { key: 'social',    label: 'Social',      required: false },
+];
+
+function subjectRowHTML(s) {
+  const tag = s.required
+    ? '<span class="req">*</span>'
+    : '<span class="opt">optional</span>';
+  return `
+    <div class="subject-row">
+      <div class="subject-label">${s.label}${tag}</div>
+      <div class="score-pair">
+        <input type="number" min="0" step="any" placeholder="Scored"
+               data-subject="${s.key}" data-field="score" data-required="${s.required}" aria-label="${s.label} score" />
+        <span class="slash">/</span>
+        <input type="number" min="1" step="any" placeholder="Out of"
+               data-subject="${s.key}" data-field="total" data-required="${s.required}" aria-label="${s.label} total" />
+      </div>
+    </div>`;
+}
+
+function renderSubjects() {
+  document.getElementById('juniorSubjects').innerHTML = juniorSubjects.map(subjectRowHTML).join('');
+  document.getElementById('seniorSubjects').innerHTML = seniorSubjects.map(subjectRowHTML).join('');
+}
+renderSubjects();
+
+const gradeSel = document.getElementById('grade');
+const juniorBlock = document.getElementById('juniorBlock');
+const seniorBlock = document.getElementById('seniorBlock');
+
+gradeSel.addEventListener('change', () => {
+  const g = parseInt(gradeSel.value, 10);
+  juniorBlock.classList.remove('active');
+  seniorBlock.classList.remove('active');
+  if (!g) return;
+  if (g <= 8) juniorBlock.classList.add('active');
+  else        seniorBlock.classList.add('active');
+});
+
+// File upload preview
+const fileInput = document.getElementById('reportCard');
+const fileZone  = document.getElementById('fileZone');
+const fileLabel = document.getElementById('fileLabel');
+const fileHint  = document.getElementById('fileHint');
+
+fileInput.addEventListener('change', () => {
+  const f = fileInput.files[0];
+  if (!f) return resetFile();
+  if (f.size > 5 * 1024 * 1024) {
+    alert('File too large. Max 5 MB.');
+    fileInput.value = '';
+    return resetFile();
+  }
+  fileZone.classList.add('has-file');
+  fileLabel.textContent = '✓ ' + f.name;
+  fileHint.textContent  = (f.size / 1024).toFixed(0) + ' KB · click to change';
+});
+
+function resetFile() {
+  fileZone.classList.remove('has-file');
+  fileLabel.textContent = 'Click to upload report card';
+  fileHint.textContent  = 'JPG, PNG · max 5 MB';
+}
+
+// Mobile inputs: digits only
+['mobile', 'altMobile'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    el.value = el.value.replace(/[^0-9]/g, '').slice(0, 10);
+  });
+});
+
+// Submit handler
+const form = document.getElementById('form');
+const submitBtn = document.getElementById('submitBtn');
+const successScreen = document.getElementById('successScreen');
+const againBtn = document.getElementById('againBtn');
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+function clearInvalid() {
+  form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+}
+
+function showError(msg) {
+  clearError();
+  const banner = document.createElement('div');
+  banner.className = 'error-banner';
+  banner.id = 'errBanner';
+  banner.textContent = msg;
+  form.prepend(banner);
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function clearError() {
+  const e = document.getElementById('errBanner');
+  if (e) e.remove();
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearInvalid();
+  clearError();
+
+  const errors = [];
+  const email     = document.getElementById('email');
+  const mobile    = document.getElementById('mobile');
+  const altMobile = document.getElementById('altMobile');
+  const board     = document.getElementById('board');
+
+  if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { email.classList.add('invalid');     errors.push('Email'); }
+  if (!/^[0-9]{10}$/.test(mobile.value))                                { mobile.classList.add('invalid');    errors.push('Mobile'); }
+  if (!/^[0-9]{10}$/.test(altMobile.value))                             { altMobile.classList.add('invalid'); errors.push('Alt mobile'); }
+  if (!gradeSel.value)                                                  { gradeSel.classList.add('invalid');  errors.push('Grade'); }
+  if (!board.value)                                                     { board.classList.add('invalid');     errors.push('Board'); }
+
+  // Validate subject scores in active block
+  const grade = parseInt(gradeSel.value, 10) || 0;
+  const activeBlock = grade <= 8 ? juniorBlock : seniorBlock;
+
+  const subjects = {};
+  activeBlock.querySelectorAll('input[data-subject]').forEach(inp => {
+    const subj  = inp.dataset.subject;
+    const field = inp.dataset.field;
+    const req   = inp.dataset.required === 'true';
+    if (!subjects[subj]) subjects[subj] = { required: req };
+    subjects[subj][field] = inp.value;
+    subjects[subj][field + 'El'] = inp;
+  });
+
+  Object.entries(subjects).forEach(([key, val]) => {
+    const hasAny = (val.score !== '' && val.score !== undefined) || (val.total !== '' && val.total !== undefined);
+    if (val.required || hasAny) {
+      if (!val.score) { val.scoreEl.classList.add('invalid'); errors.push(key + ' score'); }
+      if (!val.total) { val.totalEl.classList.add('invalid'); errors.push(key + ' total'); }
+      if (val.score && val.total) {
+        if (parseFloat(val.total) <= 0) { val.totalEl.classList.add('invalid'); errors.push(key + ' total must be > 0'); }
+        if (parseFloat(val.score) > parseFloat(val.total)) { val.scoreEl.classList.add('invalid'); errors.push(key + ' score > total'); }
+      }
+    }
+  });
+
+  if (errors.length) {
+    showError('Please fix the highlighted fields before submitting.');
+    return;
+  }
+
+  // Build payload
+  const payload = {
+    email:     email.value.trim(),
+    mobile:    mobile.value.trim(),
+    altMobile: altMobile.value.trim(),
+    grade:     gradeSel.value,
+    board:     board.value,
+  };
+  Object.entries(subjects).forEach(([key, val]) => {
+    payload[key + 'Score'] = val.score || '';
+    payload[key + 'Total'] = val.total || '';
+  });
+
+  // Image
+  const file = fileInput.files[0];
+  if (file) {
+    try {
+      const b64 = await readFileAsBase64(file);
+      payload.image = b64;
+      payload.imageName = file.name;
+      payload.imageType = file.type;
+    } catch (err) {
+      showError('Could not read the image file. Please try again or skip the upload.');
+      return;
+    }
+  }
+
+  // POST
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span class="spinner"></span>Submitting…';
+
+  try {
+    if (WEB_APP_URL.includes('PASTE_YOUR')) {
+      throw new Error('Form not yet configured. Paste the Apps Script Web App URL into index.html (see SETUP.md).');
+    }
+    const res = await fetch(WEB_APP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Submission failed.');
+
+    form.style.display = 'none';
+    successScreen.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    showError(err.message || 'Network error. Please try again.');
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'Submit results';
+  }
+});
+
+// "Fill another response" — full reset
+againBtn.addEventListener('click', () => {
+  form.reset();
+  renderSubjects();
+  juniorBlock.classList.remove('active');
+  seniorBlock.classList.remove('active');
+  resetFile();
+  clearInvalid();
+  clearError();
+  successScreen.style.display = 'none';
+  form.style.display = 'block';
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = 'Submit results';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
